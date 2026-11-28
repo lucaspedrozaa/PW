@@ -61,6 +61,7 @@ $produtos = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 </head>
 <body>
     <div class="wrap">
+        <p><a href="index.php">Produtos</a> · <a href="categorias.php">Categorias</a></p>
         <span class="badge">Projeto 1 · Monólito PHP (tudo junto)</span>
         <h1>🛒 Loja Web 2</h1>
         <p class="sub">Listagem gerada por PHP, com HTML, CSS e SQL no mesmo arquivo.</p>

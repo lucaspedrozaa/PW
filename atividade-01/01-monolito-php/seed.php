@@ -43,3 +43,26 @@ foreach ($produtos as $p) {
 }
 
 echo "Banco criado com " . count($produtos) . " produtos.\n";
+
+$pdo->exec("DROP TABLE IF EXISTS categorias");
+$pdo->exec("
+    CREATE TABLE categorias (
+        id        INTEGER PRIMARY KEY AUTOINCREMENT,
+        nome      TEXT NOT NULL,
+        emoji     TEXT NOT NULL,
+        descricao TEXT NOT NULL
+    )
+");
+
+$categorias = [
+    ['Periféricos', '⌨️', 'Teclados, mouses e outros acessórios para o seu setup.'],
+    ['Monitores',   '🖥️', 'Telas para trabalho, estudo e jogos.'],
+    ['Áudio',       '🎧', 'Headsets e dispositivos de som.'],
+    ['Vídeo',       '📷', 'Webcams e equipamentos de captura de imagem.'],
+    ['Mobiliário',  '🪑', 'Cadeiras e mesas para o ambiente de trabalho.'],
+];
+
+$stmtCat = $pdo->prepare("INSERT INTO categorias (nome, emoji, descricao) VALUES (?, ?, ?)");
+foreach ($categorias as $c) {
+    $stmtCat->execute($c);
+}
