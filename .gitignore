@@ -1,3 +1,13 @@
 ﻿node_modules/
 dist/
 *.tsbuildinfo
+
+.env
+uploads/
+
+cookies.txt
+login.json
+teste.png
+
+nota.txt
+tarefa.json
